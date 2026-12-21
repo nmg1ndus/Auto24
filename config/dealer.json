@@ -1,1 +1,44 @@
-
+{
+  "brandName": "Auto24",
+  "taglineEn": "Powered by Xarsha",
+  "taglineHi": "Powered by Xarsha",
+  "logoPath": "assets/logo.svg",
+  "ownerName": "",
+  "phone": "",
+  "whatsapp": "",
+  "email": "",
+  "city": "Ballia",
+  "addressEn": "",
+  "addressHi": "",
+  "workingHoursEn": "Open Daily: 9:30 AM – 8:00 PM",
+  "workingHoursHi": "रोज़ाना खुला: सुबह 9:30 – रात 8:00 बजे",
+  "googleMapsUrl": "",
+  "appsScriptUrl": "",
+  "googleFormUrl": "",
+  "defaultLanguage": "en",
+  "defaultInterestRate": 9.5,
+  "about": {
+    "storyEn": "We help buyers find transparent, well-inspected pre-owned cars directly from our showroom with complete RC transfer assistance and flexible EMI options.",
+    "storyHi": "हम ग्राहकों को सीधे शोरूम से जांची-परखी पुरानी कारें, पारदर्शी कीमत, आसान EMI और पूरी RC ट्रांसफर सुविधा के साथ उपलब्ध कराते हैं।"
+  },
+  "founder": {
+    "name": "",
+    "roleEn": "Founder & Managing Director",
+    "roleHi": "संस्थापक एवं प्रबंध निदेशक",
+    "bioEn": "Update founder details in config/dealer.json and replace assets/founder.png with your real photo.",
+    "bioHi": "config/dealer.json में संस्थापक का विवरण बदलें और assets/founder.png की जगह असली फोटो लगाएं।",
+    "photo": "assets/founder.png"
+  },
+  "developer": {
+    "name": "Manish Gupta",
+    "roleEn": "Web Developer",
+    "roleHi": "वेब डेवलपर",
+    "bioEn": "Designed and built this Google Sheets & Apps Script powered dealership web platform.",
+    "bioHi": "यह Google Sheets और Apps Script आधारित ऑटो डीलरशिप वेब प्लेटफॉर्म डिज़ाइन और तैयार किया।",
+    "photo": "assets/developer.png",
+    "website": ""
+  },
+  "poweredBy": "Powered by Xarsha",
+  "faviconPath": "assets/favicon.png",
+  "watermarkPath": "assets/logo.svg"
+}
