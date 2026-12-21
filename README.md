@@ -1,4 +1,4 @@
-# Auto24 Motors — Used Car Dealership Web App (Google Sheets + Apps Script)
+# Auto24 Motors — Used Car Dealership Web App
 
 A production-ready, zero-server Cars24-style used car dealership web app designed for GitHub Pages, Netlify, or Vercel.
 
