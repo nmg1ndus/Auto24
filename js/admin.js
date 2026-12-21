@@ -121,11 +121,22 @@
   function updateLanguageUI() {
     const isHi = state.lang === "hi";
     document.documentElement.lang = state.lang;
-    document.getElementById("lang-toggle-text").textContent = isHi ? "English" : "हिंदी";
-    document.getElementById("login-title").textContent = isHi ? "एडमिन लॉगिन" : "Admin Login";
+    const navLang = document.getElementById("lang-toggle-text");
+    if (navLang) navLang.textContent = isHi ? "English" : "हिंदी";
+    const loginLang = document.getElementById("login-lang-text");
+    if (loginLang) loginLang.textContent = isHi ? "English" : "हिंदी";
+    document.getElementById("login-title").textContent = isHi ? "डीलर और एडमिन पोर्टल" : "Dealer & Admin Portal";
     document.getElementById("login-sub").textContent = isHi
-      ? "गाड़ी लिस्ट करने और डीलर सेटिंग्स मैनेज करने के लिए लॉगिन करें।"
-      : "Sign in to manage car listings and dealership settings.";
+      ? "बलिया, उत्तर प्रदेश • पावर्ड बाय Xarsha"
+      : "Ballia, Uttar Pradesh • Powered by Xarsha";
+    const uLbl = document.getElementById("login-user-label");
+    if (uLbl) uLbl.textContent = isHi ? "एडमिन यूज़रनेम" : "Admin Username";
+    const pLbl = document.getElementById("login-pass-label");
+    if (pLbl) pLbl.textContent = isHi ? "पासवर्ड" : "Password";
+    const subBtn = document.getElementById("login-submit-btn");
+    if (subBtn) subBtn.textContent = isHi ? "पोर्टल में साइन इन करें" : "Sign In to Portal";
+    const backTxt = document.getElementById("back-home-text");
+    if (backTxt) backTxt.textContent = isHi ? "शोरूम पर वापस जाएं" : "Back to Showroom";
     document.getElementById("dash-title").textContent = isHi ? "एडमिन डैशबोर्ड" : "Admin Dashboard";
     document.getElementById("logout-btn-text").textContent = isHi ? "लॉगआउट" : "Logout";
   }
@@ -135,6 +146,8 @@
     document.getElementById("login-section").classList.toggle("hidden", authed);
     document.getElementById("dashboard-section").classList.toggle("hidden", !authed);
     document.getElementById("logout-btn").classList.toggle("hidden", !authed);
+    const topbar = document.getElementById("admin-topbar");
+    if (topbar) topbar.classList.toggle("hidden", !authed);
     if (authed) {
       populateDealerForm();
       loadSheetCars();
@@ -209,6 +222,27 @@
       saveLS("auto24_lang", state.lang);
       updateLanguageUI();
     });
+
+    // Login screen language toggle
+    const loginLangBtn = document.getElementById("login-lang-toggle-btn");
+    if (loginLangBtn) {
+      loginLangBtn.addEventListener("click", () => {
+        state.lang = state.lang === "en" ? "hi" : "en";
+        saveLS("auto24_lang", state.lang);
+        updateLanguageUI();
+      });
+    }
+
+    // Show / Hide Password toggle
+    const togglePassBtn = document.getElementById("toggle-password-btn");
+    const passInput = document.getElementById("login-password");
+    if (togglePassBtn && passInput) {
+      togglePassBtn.addEventListener("click", () => {
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        togglePassBtn.textContent = isHidden ? "Hide" : "Show";
+      });
+    }
 
     // Login submit
     document.getElementById("login-form").addEventListener("submit", async (e) => {
