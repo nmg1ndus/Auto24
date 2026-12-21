@@ -1,0 +1,25 @@
+{
+  "name": "Auto24 — Powered by Xarsha",
+  "short_name": "Auto24",
+  "description": "Verified Pre-Owned Cars in Ballia & Nearby — Powered by Xarsha.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F2544",
+  "theme_color": "#0F2544",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

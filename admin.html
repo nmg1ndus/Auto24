@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Auto24</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta property="og:image" content="assets/icon-512.png" />
+  <meta name="theme-color" content="#0F2544" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Auto24" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:site_name" content="Auto24 — Powered by Xarsha" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Auto24 — Powered by Xarsha" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auto24 — Powered by Xarsha" />
+  <meta name="twitter:description" content="Verified pre-owned cars with transparent pricing, EMI calculator, and direct showroom WhatsApp support." />
+  <meta name="twitter:image" content="assets/icon-512.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 bg-[#0F2544] text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img id="nav-brand-logo" src="assets/logo.svg" alt="Logo" class="h-7 sm:h-8 w-auto object-contain drop-shadow" />
+        <div class="leading-tight">
+          <div id="nav-brand-name" class="font-extrabold text-sm sm:text-lg tracking-tight">Auto24</div>
+          <div class="text-[11px] text-sky-200 font-medium">Admin Portal</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="lang-toggle-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0F2544] text-xs sm:text-sm font-extrabold shadow-sm transition">
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span id="lang-toggle-text">हिंदी</span>
+        </button>
+        <a href="index.html" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold border border-white/15 transition">Home</a>
+        <button type="button" id="logout-btn" class="hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          <span id="logout-btn-text">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN VIEW -->
+  <main id="login-section" class="flex-1 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-lg max-w-md w-full p-6 sm:p-8 animate-fade">
+      <div class="w-12 h-12 rounded-2xl bg-[#0F2544] text-white flex items-center justify-center mb-4">
+        <i data-lucide="lock" class="w-6 h-6"></i>
+      </div>
+      <h1 id="login-title" class="text-2xl font-extrabold text-[#0F2544]">Admin Login</h1>
+      <p id="login-sub" class="text-xs sm:text-sm text-slate-500 mt-1">Sign in to manage car listings and dealership settings.</p>
+
+      <div id="login-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
+      <form id="login-form" class="mt-5 space-y-4">
+        <div>
+          <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+          <input id="login-username" type="text" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="login-password" type="password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- AUTHENTICATED DASHBOARD VIEW -->
+  <main id="dashboard-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full space-y-8 animate-fade">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h1 id="dash-title" class="text-2xl font-extrabold text-[#0F2544]">Admin Dashboard</h1>
+        <p class="text-xs sm:text-sm text-slate-500">Publish cars to Google Sheets, export dealer.json, or update login credentials.</p>
+      </div>
+      <button type="button" id="admin-refresh-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F2544] text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition self-start sm:self-auto">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        <span>Refresh Sheet</span>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Add Car to Google Sheet -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-6">
+        <h2 class="text-base font-extrabold text-[#0F2544] mb-4">Add New Car to Google Sheet</h2>
+        <form id="admin-add-car-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="adm-title" type="text" required placeholder="Car Name (e.g. Maruti Swift)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="adm-variant" type="text" required placeholder="Variant (e.g. ZXI Plus)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="adm-year" type="number" required value="2022" placeholder="Model Year" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="adm-price" type="number" required placeholder="Price in ₹ (e.g. 650000)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="adm-oldprice" type="number" placeholder="Old Price ₹ (optional)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="adm-km" type="number" required placeholder="KM Driven" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="adm-rto" type="text" required placeholder="RTO (e.g. UP60)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm uppercase" />
+            <input id="adm-city" type="text" required placeholder="City" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <select id="adm-fuel" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option>
+            </select>
+            <select id="adm-trans" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option>Manual</option><option>Automatic</option>
+            </select>
+            <select id="adm-body" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option>SUV</option><option>Hatchback</option><option>Sedan</option><option>MUV</option>
+            </select>
+            <select id="adm-owner" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option>1st Owner</option><option>2nd Owner</option><option>3rd Owner</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-2">
+            <label class="block text-xs font-bold text-slate-700">Upload Car Photo (Auto-uploads to Google Drive as Public)</label>
+            <input id="adm-image-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-600" />
+            <img id="adm-image-preview" src="" alt="Preview" class="hidden w-36 h-24 object-cover rounded-lg border border-slate-200" />
+          </div>
+          <input id="adm-image" type="url" placeholder="Or paste Photo URL (optional if file selected)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <textarea id="adm-notes" rows="2" placeholder="Car highlights / notes" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold transition">Publish to Google Sheet</button>
+        </form>
+      </section>
+
+      <!-- Live Inventory List -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
+        <h2 class="text-base font-extrabold text-[#0F2544] mb-4">Live Google Sheet Inventory</h2>
+        <div id="admin-cars-list" class="space-y-2.5 overflow-y-auto max-h-[420px] flex-1"></div>
+      </section>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Export dealer.json -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-6">
+        <h2 class="text-base font-extrabold text-[#0F2544] mb-1">Edit &amp; Export config/dealer.json</h2>
+        <p class="text-xs text-slate-500 mb-4">Update showroom details and download a fresh <code>dealer.json</code> to commit to GitHub.</p>
+        <form id="export-dealer-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="cfg-brand" type="text" placeholder="Brand Name" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="cfg-owner" type="text" placeholder="Owner / Contact Name" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="cfg-phone" type="text" placeholder="Phone (+91...)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="cfg-whatsapp" type="text" placeholder="WhatsApp (9198...)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="cfg-city" type="text" placeholder="City" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+            <input id="cfg-maps" type="url" placeholder="Google Maps URL" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <input id="cfg-address-en" type="text" placeholder="Showroom Address (English)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input id="cfg-address-hi" type="text" placeholder="Showroom Address (Hindi)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input id="cfg-script" type="url" placeholder="Apps Script Web App URL (.../exec)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input id="cfg-form" type="url" placeholder="Google Form URL (optional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F2544] hover:bg-slate-800 text-white text-sm font-bold transition">Download dealer.json</button>
+        </form>
+      </section>
+
+      <!-- Credentials Hash Generator -->
+      <section class="bg-white border border-slate-200 rounded-2xl p-6">
+        <h2 class="text-base font-extrabold text-[#0F2544] mb-1">Change Admin Credentials (SHA-256)</h2>
+        <p class="text-xs text-slate-500 mb-4">Generate new salted SHA-256 hashes and paste them into <code>AUTH_CONFIG</code> inside <code>js/admin.js</code>.</p>
+        <form id="hash-gen-form" class="space-y-3">
+          <input id="new-user" type="text" required placeholder="New Username" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <input id="new-pass" type="password" required placeholder="New Password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Generate SHA-256 Hashes</button>
+        </form>
+        <pre id="hash-output" class="hidden mt-4 p-3 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto"></pre>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

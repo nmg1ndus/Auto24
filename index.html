@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto24 — Verified Pre-Owned Cars</title>
+  <meta name="description" content="Browse verified pre-owned cars directly from our showroom with transparent pricing, EMI calculator, side-by-side compare, and instant WhatsApp support." />
+  <meta property="og:title" content="Auto24 — Verified Pre-Owned Cars" />
+  <meta property="og:description" content="Verified used cars with transparent pricing, EMI calculator, and direct showroom contact." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta property="og:image" content="assets/icon-512.png" />
+  <meta name="theme-color" content="#0F2544" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Auto24" />
+  <link rel="manifest" href="manifest.json" />
+  <meta property="og:site_name" content="Auto24 — Powered by Xarsha" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Auto24 — Powered by Xarsha" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auto24 — Powered by Xarsha" />
+  <meta name="twitter:description" content="Verified pre-owned cars with transparent pricing, EMI calculator, and direct showroom WhatsApp support." />
+  <meta name="twitter:image" content="assets/icon-512.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation (Always Sticky with Prominent Language Toggle) -->
+  <header class="sticky top-0 z-40 glass-nav text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand -->
+      <button type="button" id="brand-home-btn" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+        <img id="nav-brand-logo" src="assets/logo.svg" alt="Logo" class="h-7 sm:h-8 w-auto object-contain drop-shadow" />
+        <div class="leading-tight">
+          <div id="nav-brand-name" class="font-extrabold text-sm sm:text-lg tracking-tight">Auto24</div>
+          <div id="nav-brand-sub" class="text-[10px] sm:text-[11px] text-orange-300 font-medium tracking-wide">Powered by Xarsha</div>
+        </div>
+      </button>
+
+      <!-- Desktop Search -->
+      <div class="hidden md:flex items-center flex-1 max-w-md mx-2">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="search-input" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search brand, model, RTO, city..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-slate-300 focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+        </div>
+      </div>
+
+      <!-- Actions (Language Switcher Always Visible) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Prominent Always-On Language Toggle -->
+        <button type="button" id="lang-toggle-btn" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0F2544] text-xs sm:text-sm font-extrabold shadow-sm transition" title="Switch Language">
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span id="lang-toggle-text">हिंदी</span>
+        </button>
+
+        <button type="button" id="refresh-sheet-btn" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15" title="Refresh from Google Sheet" aria-label="Refresh">
+          <i data-lucide="refresh-cw" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+
+        <button type="button" id="wishlist-nav-btn" class="relative p-2 rounded-xl bg-white/10 hover:bg-white/20 transition border border-white/15" aria-label="Shortlist">
+          <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+          <span id="wishlist-count" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button type="button" id="open-add-car-btn" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl btn-glow text-white text-xs sm:text-sm font-semibold transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span data-i18n="listCar">List Car</span>
+        </button>
+
+        <a href="about.html" class="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/15 transition">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          <span data-i18n="navAbout">About</span>
+        </a>
+
+        <a href="#contact-section" class="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span data-i18n="contact">Contact</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative w-full">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="search-input-mobile" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search brand, model, RTO, city..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-slate-300 focus:bg-white focus:text-slate-900 focus:outline-none transition" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-modern text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-200 text-xs font-semibold mb-3">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span data-i18n="heroBadge">Verified Pre-Owned Cars • Direct Showroom Listings</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+          <span data-i18n="heroTitlePrefix">Buy Trusted Used Cars,</span>
+          <span class="text-orange-400" data-i18n="heroTitleAccent">Direct From Showroom</span>
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-sky-100/90" data-i18n="heroSubtitle">
+          Browse verified cars with instant EMI calculator, side-by-side compare, free test drive booking, and direct WhatsApp connect.
+        </p>
+
+        <!-- Body Type Quick Filters -->
+        <div class="mt-5 flex flex-wrap items-center gap-2" id="body-type-pills">
+          <button type="button" data-body="All" data-i18n="bodyAll" class="body-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-orange-500 text-white shadow-sm transition">All Cars</button>
+          <button type="button" data-body="Hatchback" data-i18n="bodyHatchback" class="body-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">Hatchback</button>
+          <button type="button" data-body="SUV" data-i18n="bodySUV" class="body-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">SUV</button>
+          <button type="button" data-body="Sedan" data-i18n="bodySedan" class="body-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">Sedan</button>
+          <button type="button" data-body="MUV" data-i18n="bodyMUV" class="body-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">MUV / MPV</button>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Contact -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 lg:w-80 shrink-0">
+        <div class="grid grid-cols-3 gap-3 text-center mb-4">
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div id="stat-total-cars" class="text-xl font-extrabold text-white">0</div>
+            <div class="text-[11px] text-sky-200" data-i18n="statInStock">In Stock</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div class="text-xl font-extrabold text-orange-400">100%</div>
+            <div class="text-[11px] text-sky-200" data-i18n="statVerified">Verified RC</div>
+          </div>
+          <div class="bg-white/10 rounded-xl p-2.5">
+            <div id="stat-emi-rate" class="text-xl font-extrabold text-emerald-300">9.5%</div>
+            <div class="text-[11px] text-sky-200" data-i18n="statEmi">EMI Starts</div>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="hero-whatsapp-btn" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span data-i18n="whatsapp">WhatsApp</span>
+          </button>
+          <button type="button" id="hero-call-btn" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white text-[#0F2544] hover:bg-slate-100 text-xs sm:text-sm font-semibold transition">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span data-i18n="callDealer">Call Dealer</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Sort Bar -->
+  <section class="filter-glass sticky top-16 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="filter-city" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-400">
+          <option value="All" data-i18n="allCities">All Cities</option>
+        </select>
+
+        <select id="filter-budget" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-400">
+          <option value="All" data-i18n="anyBudget">Any Budget</option>
+          <option value="0-500000" data-i18n="budgetUnder5">Under ₹5 Lakh</option>
+          <option value="500000-800000" data-i18n="budget5to8">₹5L – ₹8 Lakh</option>
+          <option value="800000-1200000" data-i18n="budget8to12">₹8L – ₹12 Lakh</option>
+          <option value="1200000-99999999" data-i18n="budgetAbove12">Above ₹12 Lakh</option>
+        </select>
+
+        <select id="filter-fuel" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-400">
+          <option value="All" data-i18n="allFuel">All Fuel</option>
+          <option value="Petrol" data-i18n="fuelPetrol">Petrol</option>
+          <option value="Diesel" data-i18n="fuelDiesel">Diesel</option>
+          <option value="CNG" data-i18n="fuelCNG">CNG</option>
+          <option value="Electric" data-i18n="fuelElectric">Electric</option>
+        </select>
+
+        <select id="filter-transmission" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-400">
+          <option value="All" data-i18n="allTransmission">Transmission</option>
+          <option value="Manual" data-i18n="transManual">Manual</option>
+          <option value="Automatic" data-i18n="transAuto">Automatic</option>
+        </select>
+
+        <button type="button" id="reset-filters-btn" data-i18n="reset" class="text-xs sm:text-sm text-orange-600 hover:text-orange-700 font-semibold px-2.5 py-2 rounded-lg hover:bg-orange-50 transition">
+          Reset
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 ml-auto">
+        <span id="results-count" class="text-xs sm:text-sm font-semibold text-slate-600">0 Cars Found</span>
+        <select id="sort-by" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-400">
+          <option value="featured" data-i18n="sortFeatured">Sort: Latest</option>
+          <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+          <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+          <option value="year-desc" data-i18n="sortYearDesc">Year: Newest First</option>
+          <option value="km-asc" data-i18n="sortKmAsc">KM: Lowest First</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Inventory Section -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex-1 w-full">
+    <!-- Shortlist Active Banner -->
+    <div id="shortlist-banner" class="hidden mb-5 bg-orange-50 border border-orange-200 rounded-xl px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2 text-sm font-semibold text-orange-900">
+        <i data-lucide="heart" class="w-4 h-4 text-orange-600 fill-orange-500"></i>
+        <span data-i18n="shortlistBanner">Showing your shortlisted cars</span>
+      </div>
+      <button type="button" id="exit-shortlist-btn" data-i18n="showAllCars" class="text-xs font-bold text-orange-700 hover:underline">Show All Cars</button>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <div class="w-10 h-10 mx-auto border-4 border-orange-200 border-t-orange-500 rounded-full animate-spin mb-3"></div>
+      <p class="text-sm font-semibold text-slate-600" data-i18n="loadingCars">Loading cars from Google Sheet...</p>
+    </div>
+
+    <!-- Cars Grid -->
+    <div id="cars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Empty State (Zero Dummy Data) -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-2xl border border-slate-200">
+      <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center mb-3">
+        <i data-lucide="car-front" class="w-7 h-7 text-slate-400"></i>
+      </div>
+      <h3 id="empty-title" class="text-lg font-bold text-slate-800">No cars listed yet</h3>
+      <p id="empty-desc" class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Inventory is currently empty.</p>
+      <div class="mt-5 flex items-center justify-center gap-3">
+        <button type="button" id="empty-list-btn" data-i18n="listCar" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition">List Car</button>
+        <button type="button" id="empty-reset-btn" data-i18n="clearFilters" class="hidden px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition">Clear Filters</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Showroom Location & Contact Section -->
+  <section id="contact-section" class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-orange-600" data-i18n="contactKicker">Visit &amp; Connect</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0F2544] mt-1" data-i18n="contactHeading">Showroom Location &amp; Contact</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Address & Contact Card -->
+        <div class="lg:col-span-2 bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-[#0F2544] text-white flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase text-slate-400" data-i18n="addressLabel">Showroom Address</div>
+                <div id="contact-address" class="text-sm font-semibold text-slate-800 mt-1"></div>
+                <div id="contact-hours" class="text-xs text-slate-500 mt-1"></div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase text-slate-400" data-i18n="phoneLabel">Direct Sales &amp; Support</div>
+                <div id="contact-phone-display" class="text-sm font-semibold text-slate-800 mt-1"></div>
+                <div id="contact-owner-display" class="text-xs text-slate-500 mt-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2 border-t border-slate-200">
+            <button type="button" id="contact-maps-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F2544] hover:bg-slate-800 text-white text-sm font-semibold transition">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              <span data-i18n="getDirections">Get Directions (Google Maps)</span>
+            </button>
+            <button type="button" id="contact-wa-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span data-i18n="chatWhatsApp">Chat on WhatsApp</span>
+            </button>
+            <button type="button" id="contact-call-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition">
+              <i data-lucide="phone-call" class="w-4 h-4"></i>
+              <span data-i18n="callNow">Call Now</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Callback Form -->
+        <div class="contact-mesh text-white rounded-2xl p-6">
+          <h3 class="text-lg font-bold" data-i18n="callbackTitle">Request a Free Callback</h3>
+          <p class="text-xs text-sky-200 mt-1" data-i18n="callbackDesc">Looking for a specific car or want to sell yours? Share your number.</p>
+          <form id="callback-form" class="mt-4 space-y-3">
+            <input id="cb-name" type="text" required data-i18n-placeholder="yourName" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-sky-200/70 focus:bg-white focus:text-slate-900 focus:outline-none" />
+            <input id="cb-phone" type="tel" required data-i18n-placeholder="yourPhone" placeholder="Mobile / WhatsApp Number" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-sky-200/70 focus:bg-white focus:text-slate-900 focus:outline-none" />
+            <input id="cb-note" type="text" data-i18n-placeholder="callbackNotePlaceholder" placeholder="Car requirement (e.g. SUV under ₹10L)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-sky-200/70 focus:bg-white focus:text-slate-900 focus:outline-none" />
+            <button type="submit" data-i18n="sendInquiry" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold transition shadow-sm">
+              Send Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-modern text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img id="footer-brand-logo" src="assets/logo.svg" alt="Logo" class="h-7 w-auto object-contain" />
+          <div>
+            <div id="footer-brand-name" class="text-white font-extrabold text-base">Auto24</div>
+            <div id="footer-tagline" class="text-[11px] text-orange-300 font-medium">Powered by Xarsha</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400" data-i18n="footerPowered">Managed via Google Sheets &amp; Apps Script</p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footerQuickLinks">Quick Links</h4>
+        <ul class="space-y-2 text-xs text-slate-400">
+          <li><a href="index.html" class="hover:text-orange-400 transition" data-i18n="navHome">Home</a></li>
+          <li><a href="about.html" class="hover:text-orange-400 transition" data-i18n="navAbout">About</a></li>
+          <li><a href="admin.html" class="hover:text-orange-400 transition" data-i18n="navAdmin">Admin Login</a></li>
+          <li><a href="#contact-section" class="hover:text-orange-400 transition" data-i18n="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footerContact">Showroom Contact</h4>
+        <p id="footer-address" class="text-xs text-slate-400 leading-relaxed"></p>
+        <p id="footer-phone" class="text-xs text-white font-semibold mt-2"></p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3" data-i18n="footerDeveloperTitle">Website Developer</h4>
+        <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3">
+          <img id="footer-dev-photo" src="assets/developer.png" alt="Developer" class="w-11 h-11 rounded-full object-cover border border-white/20 shrink-0" />
+          <div class="min-w-0">
+            <div class="text-[11px] text-slate-400" data-i18n="footerDevelopedBy">Developed by</div>
+            <div id="footer-dev-name" class="text-sm font-bold text-white truncate">Manish Gupta</div>
+            <div id="footer-dev-role" class="text-[11px] text-orange-400 truncate">Web Developer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-4 px-4 text-center text-[11px] text-slate-500">
+      © <span id="footer-year">2026</span> <span class="text-slate-300 font-semibold">Auto24</span>. <span data-i18n="footerRights">All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Floating Compare Bar -->
+  <div id="compare-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-[#0F2544] text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/15 flex items-center gap-4 max-w-xl w-[92%]">
+    <div class="flex-1 min-w-0">
+      <div class="text-xs text-sky-200 font-medium"><span data-i18n="compareCars">Compare Cars</span> (<span id="compare-count">0</span>/3)</div>
+      <div id="compare-names" class="text-xs sm:text-sm font-semibold truncate"></div>
+    </div>
+    <button type="button" id="open-compare-modal-btn" data-i18n="compareNow" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold shrink-0 transition">Compare Now</button>
+    <button type="button" id="clear-compare-btn" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300" aria-label="Clear compare">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- MODAL 1: Car Details & EMI Calculator -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto animate-fade">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <h3 id="detail-title" class="text-lg font-extrabold text-[#0F2544]"></h3>
+          <p id="detail-subtitle" class="text-xs text-slate-500"></p>
+        </div>
+        <button type="button" data-close-modal="detail-modal" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <div class="lg:col-span-3 space-y-5">
+          <div id="detail-img-wrap" class="relative rounded-2xl overflow-hidden bg-slate-100 aspect-[4/3]"></div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="detail-specs-grid"></div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+            <h4 class="text-sm font-bold text-[#0F2544] mb-2.5 flex items-center gap-1.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+              <span data-i18n="inspectionTitle">Highlights &amp; Notes</span>
+            </h4>
+            <p id="detail-notes" class="text-xs sm:text-sm text-slate-600 mb-3"></p>
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 font-medium">
+              <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span data-i18n="checkEngine">Engine &amp; Gearbox Inspected</span></div>
+              <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span data-i18n="checkAccident">Non-Accidental Check</span></div>
+              <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span data-i18n="checkRC">RC Transfer Assistance</span></div>
+              <div class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> <span data-i18n="checkTestDrive">Free Showroom Test Drive</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-5">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <div class="text-xs font-semibold text-slate-500" data-i18n="fixedPrice">Dealer Price</div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="detail-price" class="text-2xl font-extrabold text-[#0F2544]"></span>
+              <span id="detail-old-price" class="text-sm text-slate-400 line-through"></span>
+            </div>
+            <div class="mt-3 flex gap-2">
+              <button type="button" id="detail-wa-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span data-i18n="whatsapp">WhatsApp</span>
+              </button>
+              <button type="button" id="detail-call-btn" class="flex-1 py-2.5 px-3 rounded-xl bg-[#0F2544] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                <span data-i18n="callNow">Call Now</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- EMI Calculator -->
+          <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-[#0F2544]" data-i18n="emiCalcTitle">EMI Calculator</h4>
+              <span id="emi-monthly" class="text-base font-extrabold text-orange-600">₹0/mo</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs text-slate-600 mb-1">
+                <span data-i18n="downPayment">Down Payment</span>
+                <span id="emi-dp-label" class="font-bold text-slate-800">₹0</span>
+              </div>
+              <input id="emi-dp-slider" type="range" min="10" max="70" value="20" class="w-full accent-orange-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="emi-years" class="block text-xs text-slate-600 mb-1" data-i18n="tenureYears">Tenure (Years)</label>
+                <select id="emi-years" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5" selected>5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                </select>
+              </div>
+              <div>
+                <label for="emi-rate" class="block text-xs text-slate-600 mb-1" data-i18n="interestRate">Interest (% p.a.)</label>
+                <input id="emi-rate" type="number" step="0.5" min="7" max="18" value="9.5" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5" />
+              </div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+              <span><span data-i18n="loanAmount">Loan</span>: <strong id="emi-loan-amt" class="text-slate-700">₹0</strong></span>
+              <span><span data-i18n="totalInterest">Interest</span>: <strong id="emi-total-int" class="text-slate-700">₹0</strong></span>
+            </div>
+          </div>
+
+          <!-- Book Test Drive Form -->
+          <form id="test-drive-form" class="border border-orange-200 bg-orange-50/60 rounded-2xl p-4 space-y-2.5">
+            <h4 class="text-sm font-bold text-[#0F2544]" data-i18n="bookTestDrive">Book Free Test Drive</h4>
+            <input id="td-name" type="text" required data-i18n-placeholder="yourName" placeholder="Your Full Name" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            <input id="td-phone" type="tel" required data-i18n-placeholder="yourPhone" placeholder="Mobile / WhatsApp Number" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            <input id="td-date" type="date" required class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            <button type="submit" data-i18n="confirmTestDrive" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              Confirm Test Drive
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: List New Car -->
+  <div id="add-car-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto animate-fade">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-[#0F2544]" data-i18n="listNewCarTitle">List a New Car</h3>
+          <p class="text-xs text-slate-500" data-i18n="listNewCarDesc">Publishes immediately and saves to your connected Google Sheet.</p>
+        </div>
+        <button type="button" data-close-modal="add-car-modal" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="google-form-link-wrap" class="hidden px-5 pt-4">
+        <a id="google-form-link" href="" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 hover:bg-sky-100 text-xs sm:text-sm font-bold transition">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          <span data-i18n="openGoogleForm">Or Submit via Google Form</span>
+        </a>
+      </div>
+
+      <form id="add-car-form" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="carNameLabel">Car Name (Brand + Model) *</label>
+            <input id="add-title" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="variantLabel">Variant *</label>
+            <input id="add-variant" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="priceLabel">Price (in ₹) *</label>
+            <input id="add-price" type="number" required min="10000" step="1000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="yearLabel">Model Year *</label>
+            <input id="add-year" type="number" required min="2005" max="2027" value="2022" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="kmLabel">KM Driven *</label>
+            <input id="add-km" type="number" required min="0" step="500" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="rtoLabel">RTO Code *</label>
+            <input id="add-rto" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fuelLabel">Fuel Type</label>
+            <select id="add-fuel" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="CNG">CNG</option>
+              <option value="Electric">Electric</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="transmissionLabel">Transmission</label>
+            <select id="add-transmission" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="Manual">Manual</option>
+              <option value="Automatic">Automatic</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="bodyTypeLabel">Body Type</label>
+            <select id="add-body" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="SUV">SUV</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Sedan">Sedan</option>
+              <option value="MUV">MUV</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="ownerLabel">Ownership</label>
+            <select id="add-owner" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+              <option value="1st Owner">1st Owner</option>
+              <option value="2nd Owner">2nd Owner</option>
+              <option value="3rd Owner">3rd Owner</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="cityLabel">City / Location *</label>
+            <input id="add-city" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="photoUrlLabel">Photo URL (optional if uploading)</label>
+            <input id="add-image" type="url" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div class="sm:col-span-2 p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-2">
+            <label class="block text-xs font-bold text-slate-700">Upload Car Photo (Auto-uploads to Google Drive)</label>
+            <input id="add-image-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-600" />
+            <img id="add-image-preview" src="" alt="Preview" class="hidden w-36 h-24 object-cover rounded-lg border border-slate-200" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="notesLabel">Highlights / Seller Notes</label>
+          <textarea id="add-notes" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="add-car-modal" data-i18n="cancel" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" data-i18n="publishCar" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition">Publish Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Compare Cars -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto animate-fade">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-4 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-[#0F2544]" data-i18n="compareTitle">Side-by-Side Car Comparison</h3>
+        <button type="button" data-close-modal="compare-modal" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="compare-table-wrap" class="p-5 overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Visitor Lead-Capture Popup -->
+  <div id="lead-popup-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden animate-fade">
+      <div class="bg-gradient-to-r from-[#0F2544] to-[#1e467c] text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-500/25 border border-orange-400/40 text-orange-200 text-[11px] font-bold" data-i18n="leadPopupBadge">Direct Showroom Assistance</span>
+          <h3 class="text-lg font-extrabold mt-1.5 leading-snug" data-i18n="leadPopupTitle">Looking for a Verified Used Car?</h3>
+        </div>
+        <button type="button" id="lead-popup-close-x" class="p-1.5 rounded-lg hover:bg-white/15 text-sky-200" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="lead-popup-form" class="p-5 space-y-3.5">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="leadPopupDesc">
+          Share your mobile number and requirement so our showroom team can call you with the best matching deals.
+        </p>
+        <div>
+          <input id="lp-name" type="text" required data-i18n-placeholder="yourName" placeholder="Your Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        </div>
+        <div>
+          <input id="lp-phone" type="tel" required pattern="[0-9+\s-]{10,15}" data-i18n-placeholder="yourPhone" placeholder="Mobile / WhatsApp Number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        </div>
+        <div>
+          <input id="lp-note" type="text" data-i18n-placeholder="leadPopupRequirement" placeholder="Which car or budget? (e.g. Swift / SUV under ₹8L)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        </div>
+        <button type="submit" data-i18n="leadPopupSubmit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition">
+          Get Best Deals &amp; Callback
+        </button>
+        <button type="button" id="lead-popup-skip" data-i18n="leadPopupSkip" class="w-full py-2 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition">
+          Maybe Later
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
