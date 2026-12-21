@@ -176,7 +176,7 @@
       listEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">Set <code>appsScriptUrl</code> in <code>config/dealer.json</code> to load live cars from Google Sheets.</div>`;
       return;
     }
-    listEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">Loading cars from Google Sheet...</div>`;
+    listEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">Loading data...</div>`;
     try {
       const res = await fetch(url, { cache: "no-store" });
       const data = await res.json();
