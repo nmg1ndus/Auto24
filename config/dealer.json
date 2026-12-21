@@ -22,7 +22,7 @@
     "storyHi": "हम ग्राहकों को सीधे शोरूम से जांची-परखी पुरानी कारें, पारदर्शी कीमत, आसान EMI और पूरी RC ट्रांसफर सुविधा के साथ उपलब्ध कराते हैं।"
   },
   "founder": {
-    "name": "",
+    "name": "Mukesh Verma",
     "roleEn": "Founder & Managing Director",
     "roleHi": "संस्थापक एवं प्रबंध निदेशक",
     "bioEn": "Update founder details in config/dealer.json and replace assets/founder.png with your real photo.",
@@ -33,8 +33,8 @@
     "name": "Manish Gupta",
     "roleEn": "Web Developer",
     "roleHi": "वेब डेवलपर",
-    "bioEn": "Designed and built this Google Sheets & Apps Script powered dealership web platform.",
-    "bioHi": "यह Google Sheets और Apps Script आधारित ऑटो डीलरशिप वेब प्लेटफॉर्म डिज़ाइन और तैयार किया।",
+    "bioEn": "Designed and built this xarsha powered dealership web platform.",
+    "bioHi": "यह xarsha आधारित ऑटो डीलरशिप वेब प्लेटफॉर्म डिज़ाइन और तैयार किया।",
     "photo": "assets/developer.png",
     "website": ""
   },
