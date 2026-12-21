@@ -82,16 +82,11 @@
 
         <!-- Brand Lockup -->
         <div class="relative z-10 flex items-center justify-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-white shadow-md border border-orange-100 p-1.5 flex items-center justify-center shrink-0">
-            <img src="assets/favicon.png" alt="Auto24" class="w-full h-full object-contain rounded-xl" />
-          </div>
-          <div class="w-[1.5px] h-11 bg-orange-400/70 rounded-full"></div>
+          <img src="assets/favicon.png" alt="Auto24" class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl object-cover shadow-md shrink-0" />
+          <div class="w-[1.5px] h-12 bg-orange-400/70 rounded-full"></div>
           <div class="text-left leading-tight">
-            <div class="flex items-center gap-1.5">
-              <img src="assets/logo.svg" alt="Xarsha" class="h-5 w-auto object-contain" />
-              <span class="text-2xl font-extrabold tracking-tight text-[#0F2544]">Auto<span class="text-orange-500">24</span></span>
-            </div>
-            <div class="text-[11px] font-bold text-slate-500 tracking-wide mt-0.5">Powered by Xarsha</div>
+            <div class="text-3xl font-extrabold tracking-tight text-[#0F2544]">Auto<span class="text-orange-500">24</span></div>
+            <div class="text-xs font-bold text-slate-500 tracking-wide mt-0.5">Powered by Xarsha</div>
           </div>
         </div>
 
@@ -99,17 +94,10 @@
       </div>
 
       <!-- Card Body -->
-      <div class="px-6 pt-6 pb-7 sm:px-7">
-        <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/70 text-orange-700 text-[11px] font-extrabold tracking-wide uppercase">
-          AUTO24 BALLIA • INVENTORY &amp; LEADS
-        </div>
+      <div class="px-6 pt-5 pb-7 sm:px-7">
+        <div id="login-error" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
 
-        <h1 id="login-title" class="text-[26px] font-extrabold text-[#0F2544] leading-tight mt-4">Dealer &amp; Admin Portal</h1>
-        <p id="login-sub" class="text-sm text-slate-500 mt-1.5">Ballia, Uttar Pradesh • Powered by Xarsha</p>
-
-        <div id="login-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
-
-        <form id="login-form" class="mt-5 space-y-4">
+        <form id="login-form" class="space-y-4">
           <div>
             <label for="login-username" id="login-user-label" class="block text-xs font-bold text-[#0F2544] mb-1.5">Admin Username</label>
             <input id="login-username" type="text" required autocomplete="username" placeholder="Enter username" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition" />
@@ -134,115 +122,308 @@
           </div>
           <div class="text-right leading-snug">
             <div class="text-xs font-bold text-[#0F2544]">Built for Auto24 Ballia</div>
-            <div class="text-[11px] text-slate-500">Powered by Xarsha &amp; Google Sheets</div>
+            <div class="text-[11px] text-slate-500">Powered by Xarsha</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Subtle Bottom Links -->
-    <div class="mt-4 max-w-[420px] w-full flex items-center justify-between px-2 text-xs font-semibold text-slate-500">
-      <a href="index.html" class="inline-flex items-center gap-1 hover:text-[#0F2544] transition">
+    <!-- Subtle Bottom Link -->
+    <div class="mt-4 max-w-[420px] w-full flex items-center justify-center px-2 text-xs font-semibold text-slate-500">
+      <a href="index.html" class="inline-flex items-center gap-1.5 hover:text-[#0F2544] transition">
         <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
         <span id="back-home-text">Back to Showroom</span>
       </a>
-      <button type="button" id="login-lang-toggle-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-slate-200 text-[#0F2544] shadow-sm transition">
-        <i data-lucide="languages" class="w-3.5 h-3.5 text-orange-500"></i>
-        <span id="login-lang-text">हिंदी</span>
-      </button>
     </div>
   </main>
 
   <!-- AUTHENTICATED DASHBOARD VIEW -->
-  <main id="dashboard-section" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full space-y-8 animate-fade">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div>
-        <h1 id="dash-title" class="text-2xl font-extrabold text-[#0F2544]">Admin Dashboard</h1>
-        <p class="text-xs sm:text-sm text-slate-500">Publish cars to Google Sheets, export dealer.json, or update login credentials.</p>
+  <main id="dashboard-section" class="hidden max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-8 flex-1 w-full space-y-6 animate-fade">
+    <!-- Hero Banner -->
+    <section class="hero-textured rounded-3xl p-5 sm:p-7 text-white shadow-xl relative overflow-hidden">
+      <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold tracking-wider uppercase text-orange-300 mb-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            AUTO24 BALLIA • LIVE SHEET SYNC
+          </div>
+          <h1 id="dash-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Admin Dashboard</h1>
+          <p class="text-xs sm:text-sm text-sky-100/80 mt-1">Manage live showroom cars, photos, dealer info &amp; security from one place.</p>
+        </div>
+
+        <button type="button" id="admin-refresh-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs sm:text-sm font-bold backdrop-blur-md transition self-start sm:self-auto shrink-0">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <span>Refresh Sheet</span>
+        </button>
       </div>
-      <button type="button" id="admin-refresh-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0F2544] text-white text-xs sm:text-sm font-semibold hover:bg-slate-800 transition self-start sm:self-auto">
-        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-        <span>Refresh Sheet</span>
+
+      <!-- Compact KPI Row -->
+      <div class="relative z-10 grid grid-cols-3 gap-2.5 sm:gap-4 mt-5 pt-5 border-t border-white/10">
+        <div class="rounded-2xl bg-white/10 border border-white/10 px-3 py-2.5 sm:px-4 sm:py-3 backdrop-blur-sm">
+          <div class="text-[10px] sm:text-xs text-sky-200/80 font-semibold uppercase tracking-wide">Live Cars</div>
+          <div id="stat-admin-cars" class="text-lg sm:text-2xl font-extrabold text-white mt-0.5">0</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 px-3 py-2.5 sm:px-4 sm:py-3 backdrop-blur-sm">
+          <div class="text-[10px] sm:text-xs text-sky-200/80 font-semibold uppercase tracking-wide">Active City</div>
+          <div class="text-lg sm:text-2xl font-extrabold text-orange-300 mt-0.5">Ballia</div>
+        </div>
+        <div class="rounded-2xl bg-white/10 border border-white/10 px-3 py-2.5 sm:px-4 sm:py-3 backdrop-blur-sm">
+          <div class="text-[10px] sm:text-xs text-sky-200/80 font-semibold uppercase tracking-wide">Storage</div>
+          <div class="text-sm sm:text-base font-extrabold text-emerald-300 mt-1 flex items-center gap-1">
+            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+            <span>Connected</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Segmented Navigation Tabs -->
+    <div class="bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-3 gap-1.5">
+      <button type="button" data-admin-tab="add" class="admin-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm">
+        <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
+        <span>Add Car</span>
+      </button>
+      <button type="button" data-admin-tab="inventory" class="admin-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="car-front" class="w-4 h-4 shrink-0"></i>
+        <span>Inventory</span>
+        <span id="tab-inv-count" class="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-200 text-slate-700 font-extrabold">0</span>
+      </button>
+      <button type="button" data-admin-tab="settings" class="admin-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+        <span>Settings</span>
       </button>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Add Car to Google Sheet -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-6">
-        <h2 class="text-base font-extrabold text-[#0F2544] mb-4">Add New Car to Google Sheet</h2>
-        <form id="admin-add-car-form" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="adm-title" type="text" required placeholder="Car Name (e.g. Maruti Swift)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="adm-variant" type="text" required placeholder="Variant (e.g. ZXI Plus)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="adm-year" type="number" required value="2022" placeholder="Model Year" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="adm-price" type="number" required placeholder="Price in ₹ (e.g. 650000)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="adm-oldprice" type="number" placeholder="Old Price ₹ (optional)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="adm-km" type="number" required placeholder="KM Driven" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="adm-rto" type="text" required placeholder="RTO (e.g. UP60)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm uppercase" />
-            <input id="adm-city" type="text" required placeholder="City" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <select id="adm-fuel" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
-              <option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option>
-            </select>
-            <select id="adm-trans" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
-              <option>Manual</option><option>Automatic</option>
-            </select>
-            <select id="adm-body" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
-              <option>SUV</option><option>Hatchback</option><option>Sedan</option><option>MUV</option>
-            </select>
-            <select id="adm-owner" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white">
-              <option>1st Owner</option><option>2nd Owner</option><option>3rd Owner</option>
-            </select>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 space-y-2">
-            <label class="block text-xs font-bold text-slate-700">Upload Car Photo (Auto-uploads to Google Drive as Public)</label>
-            <input id="adm-image-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-600" />
-            <img id="adm-image-preview" src="" alt="Preview" class="hidden w-36 h-24 object-cover rounded-lg border border-slate-200" />
-          </div>
-          <input id="adm-image" type="url" placeholder="Or paste Photo URL (optional if file selected)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <textarea id="adm-notes" rows="2" placeholder="Car highlights / notes" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold transition">Publish to Google Sheet</button>
-        </form>
-      </section>
+    <!-- TAB 1: ADD CAR -->
+    <section id="tab-panel-add" class="admin-tab-panel bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 sm:px-7 sm:py-5 bg-gradient-to-r from-orange-50/80 via-white to-slate-50 border-b border-slate-100 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0">
+          <i data-lucide="car-front" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-[#0F2544]">List a New Car</h2>
+          <p class="text-xs text-slate-500">Auto-watermarks photo, uploads to Drive &amp; publishes live to Auto24.</p>
+        </div>
+      </div>
 
-      <!-- Live Inventory List -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
-        <h2 class="text-base font-extrabold text-[#0F2544] mb-4">Live Google Sheet Inventory</h2>
-        <div id="admin-cars-list" class="space-y-2.5 overflow-y-auto max-h-[420px] flex-1"></div>
-      </section>
-    </div>
+      <form id="admin-add-car-form" class="p-5 sm:p-7 space-y-6">
+        <!-- Group 1: Vehicle Details -->
+        <div class="space-y-3.5">
+          <div class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-orange-600">
+            <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+            <span>Vehicle Details</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="adm-title" class="block text-xs font-bold text-[#0F2544] mb-1.5">Car Name (Brand + Model) *</label>
+              <input id="adm-title" type="text" required placeholder="e.g. Maruti Swift" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition" />
+            </div>
+            <div>
+              <label for="adm-variant" class="block text-xs font-bold text-[#0F2544] mb-1.5">Variant *</label>
+              <input id="adm-variant" type="text" required placeholder="e.g. ZXI Plus" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="adm-year" class="block text-xs font-bold text-[#0F2544] mb-1.5">Model Year *</label>
+              <input id="adm-year" type="number" required value="2022" min="2005" max="2027" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+            <div>
+              <label for="adm-km" class="block text-xs font-bold text-[#0F2544] mb-1.5">KM Driven *</label>
+              <input id="adm-km" type="number" required placeholder="e.g. 32000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+            <div>
+              <label for="adm-price" class="block text-xs font-bold text-[#0F2544] mb-1.5">Selling Price (₹) *</label>
+              <input id="adm-price" type="number" required placeholder="e.g. 650000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm font-semibold text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+            <div>
+              <label for="adm-oldprice" class="block text-xs font-bold text-slate-500 mb-1.5">Old Price (Optional)</label>
+              <input id="adm-oldprice" type="number" placeholder="e.g. 690000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+          </div>
+        </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Group 2: Specifications & Registration -->
+        <div class="space-y-3.5 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-orange-600">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+            <span>Specs &amp; Registration</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="adm-fuel" class="block text-xs font-bold text-[#0F2544] mb-1.5">Fuel Type</label>
+              <select id="adm-fuel" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-400 transition">
+                <option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option>
+              </select>
+            </div>
+            <div>
+              <label for="adm-trans" class="block text-xs font-bold text-[#0F2544] mb-1.5">Transmission</label>
+              <select id="adm-trans" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-400 transition">
+                <option>Manual</option><option>Automatic</option>
+              </select>
+            </div>
+            <div>
+              <label for="adm-body" class="block text-xs font-bold text-[#0F2544] mb-1.5">Body Type</label>
+              <select id="adm-body" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-400 transition">
+                <option>SUV</option><option>Hatchback</option><option>Sedan</option><option>MUV</option>
+              </select>
+            </div>
+            <div>
+              <label for="adm-owner" class="block text-xs font-bold text-[#0F2544] mb-1.5">Ownership</label>
+              <select id="adm-owner" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-400 transition">
+                <option>1st Owner</option><option>2nd Owner</option><option>3rd Owner</option>
+              </select>
+            </div>
+            <div>
+              <label for="adm-rto" class="block text-xs font-bold text-[#0F2544] mb-1.5">RTO Code *</label>
+              <input id="adm-rto" type="text" required placeholder="e.g. UP60" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm uppercase text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+            <div>
+              <label for="adm-city" class="block text-xs font-bold text-[#0F2544] mb-1.5">City *</label>
+              <input id="adm-city" type="text" required value="Ballia" placeholder="Ballia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 3: Photo & Highlights -->
+        <div class="space-y-3.5 pt-2 border-t border-slate-100">
+          <div class="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-orange-600">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            <span>Car Photo &amp; Highlights</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-orange-50/70 to-slate-50 border-2 border-dashed border-orange-200 space-y-3">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0">
+                <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <label for="adm-image-file" class="block text-xs sm:text-sm font-bold text-[#0F2544]">Upload Car Photo</label>
+                <p class="text-[11px] text-slate-500">Auto-compressed with Xarsha watermark &amp; saved to Drive.</p>
+              </div>
+            </div>
+            <input id="adm-image-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-orange-500 file:text-white hover:file:bg-orange-600 file:cursor-pointer transition" />
+            <img id="adm-image-preview" src="" alt="Preview" class="hidden w-44 h-28 object-cover rounded-xl border border-orange-200 shadow-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="adm-image" class="block text-xs font-bold text-slate-600 mb-1.5">Or Paste Photo URL (Optional)</label>
+              <input id="adm-image" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+            <div>
+              <label for="adm-notes" class="block text-xs font-bold text-slate-600 mb-1.5">Highlights / Seller Notes</label>
+              <input id="adm-notes" type="text" placeholder="e.g. Bumper-to-bumper original, new tyres" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 transition" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#EA580C] to-[#F97316] hover:from-[#C2410C] hover:to-[#EA580C] text-white text-sm sm:text-base font-extrabold shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 transition">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Publish Car to Live Showroom</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- TAB 2: LIVE INVENTORY -->
+    <section id="tab-panel-inventory" class="admin-tab-panel hidden bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+      <div class="px-5 py-4 sm:px-7 sm:py-5 bg-gradient-to-r from-slate-50 to-white border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-[#0F2544]/10 text-[#0F2544] flex items-center justify-center shrink-0">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#0F2544]">Live Google Sheet Inventory</h2>
+            <p class="text-xs text-slate-500">Synced directly from your Auto24 Cars sheet.</p>
+          </div>
+        </div>
+      </div>
+      <div id="admin-cars-list" class="p-5 sm:p-7 space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: SETTINGS & SECURITY -->
+    <div id="tab-panel-settings" class="admin-tab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Export dealer.json -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-6">
-        <h2 class="text-base font-extrabold text-[#0F2544] mb-1">Edit &amp; Export config/dealer.json</h2>
-        <p class="text-xs text-slate-500 mb-4">Update showroom details and download a fresh <code>dealer.json</code> to commit to GitHub.</p>
-        <form id="export-dealer-form" class="space-y-3">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="cfg-brand" type="text" placeholder="Brand Name" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="cfg-owner" type="text" placeholder="Owner / Contact Name" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="cfg-phone" type="text" placeholder="Phone (+91...)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="cfg-whatsapp" type="text" placeholder="WhatsApp (9198...)" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="cfg-city" type="text" placeholder="City" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-            <input id="cfg-maps" type="url" placeholder="Google Maps URL" class="px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+      <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-gradient-to-r from-slate-50 to-white border-b border-slate-100 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#0F2544]/10 text-[#0F2544] flex items-center justify-center shrink-0">
+            <i data-lucide="store" class="w-4 h-4"></i>
           </div>
-          <input id="cfg-address-en" type="text" placeholder="Showroom Address (English)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="cfg-address-hi" type="text" placeholder="Showroom Address (Hindi)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="cfg-script" type="url" placeholder="Apps Script Web App URL (.../exec)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="cfg-form" type="url" placeholder="Google Form URL (optional)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F2544] hover:bg-slate-800 text-white text-sm font-bold transition">Download dealer.json</button>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0F2544]">Showroom Config (dealer.json)</h2>
+            <p class="text-[11px] text-slate-500">Edit details and download fresh config for GitHub.</p>
+          </div>
+        </div>
+        <form id="export-dealer-form" class="p-5 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cfg-brand" class="block text-xs font-bold text-[#0F2544] mb-1">Brand Name</label>
+              <input id="cfg-brand" type="text" placeholder="Auto24" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            </div>
+            <div>
+              <label for="cfg-owner" class="block text-xs font-bold text-[#0F2544] mb-1">Owner / Contact Name</label>
+              <input id="cfg-owner" type="text" placeholder="Owner Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            </div>
+            <div>
+              <label for="cfg-phone" class="block text-xs font-bold text-[#0F2544] mb-1">Phone</label>
+              <input id="cfg-phone" type="text" placeholder="+91..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            </div>
+            <div>
+              <label for="cfg-whatsapp" class="block text-xs font-bold text-[#0F2544] mb-1">WhatsApp Number</label>
+              <input id="cfg-whatsapp" type="text" placeholder="9198..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            </div>
+            <div>
+              <label for="cfg-city" class="block text-xs font-bold text-[#0F2544] mb-1">Primary City</label>
+              <input id="cfg-city" type="text" placeholder="Ballia" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            </div>
+            <div>
+              <label for="cfg-maps" class="block text-xs font-bold text-[#0F2544] mb-1">Google Maps URL</label>
+              <input id="cfg-maps" type="url" placeholder="https://maps.google.com/..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            </div>
+          </div>
+          <div>
+            <label for="cfg-address-en" class="block text-xs font-bold text-[#0F2544] mb-1">Showroom Address (English)</label>
+            <input id="cfg-address-en" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label for="cfg-address-hi" class="block text-xs font-bold text-[#0F2544] mb-1">Showroom Address (Hindi)</label>
+            <input id="cfg-address-hi" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label for="cfg-script" class="block text-xs font-bold text-[#0F2544] mb-1">Apps Script Web App URL</label>
+            <input id="cfg-script" type="url" placeholder="https://script.google.com/.../exec" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <div>
+            <label for="cfg-form" class="block text-xs font-bold text-slate-500 mb-1">Google Form URL (Optional)</label>
+            <input id="cfg-form" type="url" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#0F2544] hover:bg-slate-800 text-white text-sm font-bold shadow-sm transition">Download dealer.json</button>
         </form>
       </section>
 
       <!-- Credentials Hash Generator -->
-      <section class="bg-white border border-slate-200 rounded-2xl p-6">
-        <h2 class="text-base font-extrabold text-[#0F2544] mb-1">Change Admin Credentials (SHA-256)</h2>
-        <p class="text-xs text-slate-500 mb-4">Generate new salted SHA-256 hashes and paste them into <code>AUTH_CONFIG</code> inside <code>js/admin.js</code>.</p>
-        <form id="hash-gen-form" class="space-y-3">
-          <input id="new-user" type="text" required placeholder="New Username" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input id="new-pass" type="password" required placeholder="New Password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition">Generate SHA-256 Hashes</button>
+      <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden h-fit">
+        <div class="px-5 py-4 bg-gradient-to-r from-emerald-50/70 to-white border-b border-slate-100 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#0F2544]">Change Admin Login (SHA-256)</h2>
+            <p class="text-[11px] text-slate-500">Generate salted hashes for <code>AUTH_CONFIG</code> in <code>js/admin.js</code>.</p>
+          </div>
+        </div>
+        <form id="hash-gen-form" class="p-5 space-y-3.5">
+          <div>
+            <label for="new-user" class="block text-xs font-bold text-[#0F2544] mb-1">New Username</label>
+            <input id="new-user" type="text" required placeholder="Enter new username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+          <div>
+            <label for="new-pass" class="block text-xs font-bold text-[#0F2544] mb-1">New Password</label>
+            <input id="new-pass" type="password" required placeholder="Enter strong password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition">Generate SHA-256 Hashes</button>
+          <pre id="hash-output" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto select-all"></pre>
         </form>
-        <pre id="hash-output" class="hidden mt-4 p-3 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto"></pre>
       </section>
     </div>
   </main>
