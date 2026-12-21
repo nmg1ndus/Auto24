@@ -207,15 +207,6 @@
 
     const emiStat = document.getElementById("stat-emi-rate");
     if (emiStat) emiStat.textContent = `${d.defaultInterestRate || 9.5}%`;
-
-    const formLinkWrap = document.getElementById("google-form-link-wrap");
-    const formLink = document.getElementById("google-form-link");
-    if (d.googleFormUrl) {
-      formLinkWrap.classList.remove("hidden");
-      formLink.href = d.googleFormUrl;
-    } else {
-      formLinkWrap.classList.add("hidden");
-    }
   }
 
   async function loadDealerConfig() {
@@ -357,7 +348,6 @@
     const emptyTitle = document.getElementById("empty-title");
     const emptyDesc = document.getElementById("empty-desc");
     const emptyResetBtn = document.getElementById("empty-reset-btn");
-    const emptyListBtn = document.getElementById("empty-list-btn");
 
     document.getElementById("stat-total-cars").textContent = state.cars.length;
 
@@ -390,7 +380,6 @@
       emptyTitle.textContent = t("emptyNoCarsTitle");
       emptyDesc.textContent = t("emptyNoCarsDesc");
       emptyResetBtn.classList.add("hidden");
-      emptyListBtn.classList.remove("hidden");
       lucide.createIcons();
       return;
     }
@@ -401,7 +390,6 @@
       emptyTitle.textContent = t("emptyNoMatchTitle");
       emptyDesc.textContent = t("emptyNoMatchDesc");
       emptyResetBtn.classList.remove("hidden");
-      emptyListBtn.classList.add("hidden");
       lucide.createIcons();
       return;
     }
@@ -574,7 +562,7 @@
     document.querySelectorAll("[data-close-modal]").forEach((btn) => {
       btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
     });
-    ["detail-modal", "add-car-modal", "compare-modal"].forEach((id) => {
+    ["detail-modal", "compare-modal"].forEach((id) => {
       const m = document.getElementById(id);
       m.addEventListener("click", (e) => {
         if (e.target === m) closeModal(id);
@@ -792,123 +780,6 @@
       showToast(synced ? t("toastInquirySheet") : t("toastInquiryLocal"));
     });
 
-    // Add Car Modal
-    const openAddModal = () => {
-      if (state.dealer.city) {
-        document.getElementById("add-city").value = state.dealer.city.split(",")[0].trim();
-      }
-      document.getElementById("add-car-modal").classList.remove("hidden");
-      lucide.createIcons();
-    };
-    document.getElementById("open-add-car-btn").addEventListener("click", openAddModal);
-    document.getElementById("empty-list-btn").addEventListener("click", openAddModal);
-
-    let selectedAddImage = null;
-    function compressAddImage(file, maxW = 1200, quality = 0.82) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            // Burn subtle Auto24 Xarsha logo watermark in bottom-right corner
-            const wmImg = new Image();
-            wmImg.onload = () => {
-              const wmW = Math.round(canvas.width * 0.18);
-              const wmH = Math.round(wmW * (wmImg.height / (wmImg.width || 1)));
-              const pad = Math.round(canvas.width * 0.025);
-              ctx.save();
-              ctx.fillStyle = "rgba(9, 23, 44, 0.58)";
-              ctx.fillRect(canvas.width - wmW - pad - 10, canvas.height - wmH - pad - 8, wmW + 20, wmH + 16);
-              ctx.globalAlpha = 0.92;
-              ctx.drawImage(wmImg, canvas.width - wmW - pad, canvas.height - wmH - pad, wmW, wmH);
-              ctx.restore();
-              const dataUrl = canvas.toDataURL("image/jpeg", quality);
-              resolve({ base64: dataUrl.split(",")[1], dataUrl, mimeType: "image/jpeg", fileName: file.name.replace(/\.[^.]+$/, "") + ".jpg" });
-            };
-            wmImg.onerror = () => {
-              const dataUrl = canvas.toDataURL("image/jpeg", quality);
-              resolve({ base64: dataUrl.split(",")[1], dataUrl, mimeType: "image/jpeg", fileName: file.name.replace(/\.[^.]+$/, "") + ".jpg" });
-            };
-            wmImg.src = (state.dealer && state.dealer.watermarkPath) || "assets/logo.svg";
-            return;
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            resolve({
-              base64: dataUrl.split(",")[1],
-              dataUrl,
-              mimeType: "image/jpeg",
-              fileName: file.name.replace(/\.[^.]+$/, "") + ".jpg"
-            });
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById("add-image-file").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      const prev = document.getElementById("add-image-preview");
-      if (!file) {
-        selectedAddImage = null;
-        prev.classList.add("hidden");
-        return;
-      }
-      try {
-        selectedAddImage = await compressAddImage(file);
-        prev.src = selectedAddImage.dataUrl;
-        prev.classList.remove("hidden");
-      } catch (err) {
-        showToast("Could not read image file.", "error");
-      }
-    });
-
-    document.getElementById("add-car-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const newCar = {
-        id: "car-" + Date.now(),
-        title: document.getElementById("add-title").value.trim(),
-        variant: document.getElementById("add-variant").value.trim(),
-        year: Number(document.getElementById("add-year").value),
-        price: Number(document.getElementById("add-price").value),
-        oldPrice: 0,
-        km: Number(document.getElementById("add-km").value),
-        fuel: document.getElementById("add-fuel").value,
-        transmission: document.getElementById("add-transmission").value,
-        bodyType: document.getElementById("add-body").value,
-        owner: document.getElementById("add-owner").value,
-        rto: document.getElementById("add-rto").value.trim().toUpperCase(),
-        city: document.getElementById("add-city").value.trim(),
-        badge: "Verified",
-        image: selectedAddImage ? selectedAddImage.dataUrl : normalizeImageUrl(document.getElementById("add-image").value.trim()),
-        notes: document.getElementById("add-notes").value.trim(),
-        status: "available"
-      };
-
-      state.cars.unshift(newCar);
-      syncCityOptions();
-      renderCars();
-      e.target.reset();
-      closeModal("add-car-modal");
-
-      const sheetCar = Object.assign({}, newCar, {
-        image: normalizeImageUrl(document.getElementById("add-image").value.trim()),
-        imageBase64: selectedAddImage ? selectedAddImage.base64 : "",
-        imageMimeType: selectedAddImage ? selectedAddImage.mimeType : "",
-        imageName: selectedAddImage ? selectedAddImage.fileName : ""
-      });
-      selectedAddImage = null;
-      document.getElementById("add-image-preview").classList.add("hidden");
-      const synced = await postToSheet({ type: "car", car: sheetCar });
-      showToast(synced ? t("toastCarPublishedSheet") : t("toastCarPublishedLocal"));
-    });
 
     // Visitor Lead-Capture Popup (shows once after 4s unless already submitted or dismissed)
     const leadModal = document.getElementById("lead-popup-modal");
@@ -954,7 +825,7 @@
     const oneDayMs = 24 * 60 * 60 * 1000;
     if (leadModal && !alreadySubmitted && (!lastSeen || Date.now() - lastSeen > oneDayMs)) {
       setTimeout(() => {
-        const anyOpen = ["detail-modal", "add-car-modal", "compare-modal"].some(
+        const anyOpen = ["detail-modal", "compare-modal"].some(
           (id) => !document.getElementById(id).classList.contains("hidden")
         );
         if (!anyOpen) {
