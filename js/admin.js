@@ -125,10 +125,10 @@
     if (navLang) navLang.textContent = isHi ? "English" : "हिंदी";
     const loginLang = document.getElementById("login-lang-text");
     if (loginLang) loginLang.textContent = isHi ? "English" : "हिंदी";
-    document.getElementById("login-title").textContent = isHi ? "डीलर और एडमिन पोर्टल" : "Dealer & Admin Portal";
-    document.getElementById("login-sub").textContent = isHi
-      ? "बलिया, उत्तर प्रदेश • पावर्ड बाय Xarsha"
-      : "Ballia, Uttar Pradesh • Powered by Xarsha";
+    const lTitle = document.getElementById("login-title");
+    if (lTitle) lTitle.textContent = isHi ? "डीलर और एडमिन पोर्टल" : "Dealer & Admin Portal";
+    const lSub = document.getElementById("login-sub");
+    if (lSub) lSub.textContent = isHi ? "बलिया, उत्तर प्रदेश • पावर्ड बाय Xarsha" : "Ballia, Uttar Pradesh • Powered by Xarsha";
     const uLbl = document.getElementById("login-user-label");
     if (uLbl) uLbl.textContent = isHi ? "एडमिन यूज़रनेम" : "Admin Username";
     const pLbl = document.getElementById("login-pass-label");
@@ -182,19 +182,35 @@
       const data = await res.json();
       const cars = Array.isArray(data) ? data : (data.cars || []);
       state.cars = cars;
+      const statEl = document.getElementById("stat-admin-cars");
+      if (statEl) statEl.textContent = cars.length;
+      const invBadge = document.getElementById("tab-inv-count");
+      if (invBadge) invBadge.textContent = cars.length;
       if (cars.length === 0) {
-        listEl.innerHTML = `<div class="text-xs text-slate-500 py-4 text-center">No cars listed in your Google Sheet yet.</div>`;
+        listEl.innerHTML = `<div class="text-center py-10 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+          <div class="text-sm font-bold text-[#0F2544]">No cars listed yet</div>
+          <div class="text-xs text-slate-500 mt-1">Switch to the "Add Car" tab to publish your first vehicle.</div>
+        </div>`;
         return;
       }
       listEl.innerHTML = cars.map((c) => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
-          <div>
-            <div class="font-bold text-[#0F2544]">${escapeHtml(c.year || "")} ${escapeHtml(c.title || "")} ${escapeHtml(c.variant || "")}</div>
-            <div class="text-xs text-slate-500">${escapeHtml(c.rto || "")} • ${escapeHtml(c.city || "")} • ${Number(c.km || 0).toLocaleString("en-IN")} km</div>
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50/80 hover:bg-orange-50/40 border border-slate-200/80 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            ${c.image
+              ? `<img src="${escapeHtml(c.image)}" alt="" class="w-16 h-12 rounded-xl object-cover border border-slate-200 shrink-0" />`
+              : `<div class="w-16 h-12 rounded-xl bg-slate-200/70 flex items-center justify-center text-slate-400 shrink-0"><i data-lucide="car-front" class="w-5 h-5"></i></div>`}
+            <div class="min-w-0">
+              <div class="font-extrabold text-sm text-[#0F2544] truncate">${escapeHtml(c.year || "")} ${escapeHtml(c.title || "")} ${escapeHtml(c.variant || "")}</div>
+              <div class="text-xs text-slate-500 mt-0.5 truncate">${escapeHtml(c.rto || "")} • ${escapeHtml(c.city || "")} • ${Number(c.km || 0).toLocaleString("en-IN")} km • ${escapeHtml(c.fuel || "")}</div>
+            </div>
           </div>
-          <div class="font-extrabold text-orange-600 shrink-0">₹${Number(c.price || 0).toLocaleString("en-IN")}</div>
+          <div class="text-right shrink-0">
+            <div class="font-extrabold text-sm sm:text-base text-orange-600">₹${Number(c.price || 0).toLocaleString("en-IN")}</div>
+            <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 uppercase">${escapeHtml(c.status || "available")}</span>
+          </div>
         </div>
       `).join("");
+      lucide.createIcons();
     } catch (err) {
       listEl.innerHTML = `<div class="text-xs text-red-600 py-4 text-center">Failed to fetch from Apps Script URL.</div>`;
     }
@@ -221,6 +237,23 @@
       state.lang = state.lang === "en" ? "hi" : "en";
       saveLS("auto24_lang", state.lang);
       updateLanguageUI();
+    });
+
+    // Dashboard segmented tabs
+    const tabBtns = document.querySelectorAll(".admin-tab-btn");
+    const tabPanels = document.querySelectorAll(".admin-tab-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.adminTab;
+        tabBtns.forEach((b) => {
+          const active = b.dataset.adminTab === target;
+          b.className = active
+            ? "admin-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-gradient-to-r from-[#EA580C] to-[#F97316] text-white shadow-sm"
+            : "admin-tab-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100";
+        });
+        tabPanels.forEach((p) => p.classList.toggle("hidden", p.id !== `tab-panel-${target}`));
+        lucide.createIcons();
+      });
     });
 
     // Login screen language toggle
