@@ -35,7 +35,7 @@
   <div id="toast-container" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-[#0F2544] text-white shadow-md">
+  <header id="admin-topbar" class="hidden sticky top-0 z-40 bg-[#0F2544] text-white shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="index.html" class="flex items-center gap-2.5 shrink-0">
         <img id="nav-brand-logo" src="assets/logo.svg" alt="Logo" class="h-7 sm:h-8 w-auto object-contain drop-shadow" />
@@ -60,29 +60,96 @@
   </header>
 
   <!-- LOGIN VIEW -->
-  <main id="login-section" class="flex-1 flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl shadow-lg max-w-md w-full p-6 sm:p-8 animate-fade">
-      <div class="w-12 h-12 rounded-2xl bg-[#0F2544] text-white flex items-center justify-center mb-4">
-        <i data-lucide="lock" class="w-6 h-6"></i>
+  <main id="login-section" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-[#FFF7ED] via-[#F8FAFC] to-[#FFEDD5]">
+    <div class="bg-white rounded-[28px] shadow-[0_24px_60px_-15px_rgba(15,37,68,0.18)] border border-orange-100/80 max-w-[420px] w-full overflow-hidden animate-fade">
+      <!-- Top Branded Banner -->
+      <div class="relative px-6 pt-7 pb-5 bg-gradient-to-br from-[#FFF7ED] via-white to-[#FFEDD5]/70 border-b border-orange-100/70 overflow-hidden">
+        <!-- Decorative Corner Waves -->
+        <svg class="absolute -top-2 -left-2 w-28 h-20 text-orange-500/20 pointer-events-none" viewBox="0 0 120 80" fill="none">
+          <path d="M0 0H120C95 28 58 46 0 58V0Z" fill="currentColor"/>
+          <path d="M0 0H92C70 22 40 36 0 44V0Z" fill="#EA580C" fill-opacity="0.35"/>
+        </svg>
+        <svg class="absolute -bottom-2 -right-2 w-32 h-20 text-orange-500/20 pointer-events-none" viewBox="0 0 130 80" fill="none">
+          <path d="M130 80H0C35 58 82 42 130 16V80Z" fill="currentColor"/>
+          <path d="M130 80H38C68 62 98 48 130 30V80Z" fill="#EA580C" fill-opacity="0.35"/>
+        </svg>
+        <!-- Subtle Dot Accents -->
+        <div class="absolute top-3 right-4 grid grid-cols-5 gap-1 opacity-25 pointer-events-none">
+          <span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span>
+          <span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span>
+          <span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span><span class="w-1 h-1 rounded-full bg-orange-500"></span>
+        </div>
+
+        <!-- Brand Lockup -->
+        <div class="relative z-10 flex items-center justify-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-white shadow-md border border-orange-100 p-1.5 flex items-center justify-center shrink-0">
+            <img src="assets/favicon.png" alt="Auto24" class="w-full h-full object-contain rounded-xl" />
+          </div>
+          <div class="w-[1.5px] h-11 bg-orange-400/70 rounded-full"></div>
+          <div class="text-left leading-tight">
+            <div class="flex items-center gap-1.5">
+              <img src="assets/logo.svg" alt="Xarsha" class="h-5 w-auto object-contain" />
+              <span class="text-2xl font-extrabold tracking-tight text-[#0F2544]">Auto<span class="text-orange-500">24</span></span>
+            </div>
+            <div class="text-[11px] font-bold text-slate-500 tracking-wide mt-0.5">Powered by Xarsha</div>
+          </div>
+        </div>
+
+        <p class="relative z-10 text-center text-[11px] font-extrabold tracking-[0.22em] text-[#0F2544] uppercase mt-4">DEALER ADMIN PORTAL</p>
       </div>
-      <h1 id="login-title" class="text-2xl font-extrabold text-[#0F2544]">Admin Login</h1>
-      <p id="login-sub" class="text-xs sm:text-sm text-slate-500 mt-1">Sign in to manage car listings and dealership settings.</p>
 
-      <div id="login-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+      <!-- Card Body -->
+      <div class="px-6 pt-6 pb-7 sm:px-7">
+        <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-orange-50 border border-orange-200/70 text-orange-700 text-[11px] font-extrabold tracking-wide uppercase">
+          AUTO24 BALLIA • INVENTORY &amp; LEADS
+        </div>
 
-      <form id="login-form" class="mt-5 space-y-4">
-        <div>
-          <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1">Username</label>
-          <input id="login-username" type="text" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+        <h1 id="login-title" class="text-[26px] font-extrabold text-[#0F2544] leading-tight mt-4">Dealer &amp; Admin Portal</h1>
+        <p id="login-sub" class="text-sm text-slate-500 mt-1.5">Ballia, Uttar Pradesh • Powered by Xarsha</p>
+
+        <div id="login-error" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
+        <form id="login-form" class="mt-5 space-y-4">
+          <div>
+            <label for="login-username" id="login-user-label" class="block text-xs font-bold text-[#0F2544] mb-1.5">Admin Username</label>
+            <input id="login-username" type="text" required autocomplete="username" placeholder="Enter username" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition" />
+          </div>
+          <div>
+            <label for="login-password" id="login-pass-label" class="block text-xs font-bold text-[#0F2544] mb-1.5">Password</label>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full pl-4 pr-20 py-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-400 transition" />
+              <button type="button" id="toggle-password-btn" class="absolute right-2 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#0F2544] text-xs font-bold transition">Show</button>
+            </div>
+          </div>
+          <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#EA580C] to-[#F97316] hover:from-[#C2410C] hover:to-[#EA580C] text-white text-sm font-extrabold shadow-lg shadow-orange-500/25 transition">
+            Sign In to Portal
+          </button>
+        </form>
+
+        <!-- Card Footer -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 shrink-0">
+            <img src="assets/logo.svg" alt="Auto24" class="h-5 w-auto object-contain" />
+            <span class="font-extrabold text-sm text-[#0F2544]">Auto<span class="text-orange-500">24</span></span>
+          </div>
+          <div class="text-right leading-snug">
+            <div class="text-xs font-bold text-[#0F2544]">Built for Auto24 Ballia</div>
+            <div class="text-[11px] text-slate-500">Powered by Xarsha &amp; Google Sheets</div>
+          </div>
         </div>
-        <div>
-          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1">Password</label>
-          <input id="login-password" type="password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
-        </div>
-        <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-sm transition">
-          Sign In
-        </button>
-      </form>
+      </div>
+    </div>
+
+    <!-- Subtle Bottom Links -->
+    <div class="mt-4 max-w-[420px] w-full flex items-center justify-between px-2 text-xs font-semibold text-slate-500">
+      <a href="index.html" class="inline-flex items-center gap-1 hover:text-[#0F2544] transition">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span id="back-home-text">Back to Showroom</span>
+      </a>
+      <button type="button" id="login-lang-toggle-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-slate-200 text-[#0F2544] shadow-sm transition">
+        <i data-lucide="languages" class="w-3.5 h-3.5 text-orange-500"></i>
+        <span id="login-lang-text">हिंदी</span>
+      </button>
     </div>
   </main>
 
